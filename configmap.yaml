@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: mega-dev 
+data:
+  LOG_LEVEL: "info"
+  BACKEND_PORT: "5678"
+  FEATURE_FLAG_X: "true"

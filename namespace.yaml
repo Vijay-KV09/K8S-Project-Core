@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mega-dev
+  labels:
+    name: mega-dev
+    environment: dev 
+  annotations:
+    owner: "dev-team"

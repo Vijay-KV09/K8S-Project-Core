@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-logger
+  namespace: mega-dev
+  labels:
+    app: node-logger 
+spec:
+  selector:
+    matchLabels:
+      app: node-logger 
+  template:
+    metadata:
+      labels:
+        app: node-logger
+    spec:
+      containers:
+      - name: node-logger
+        image: busybox
+        command: ["/bin/sh","-c","while true; do echo node logger on $(hostname); sleep 60; done"]
+        volumeMounts:
+        - name: varlog
+          mountPath: /var/log
+      volumes:
+        - name: varlog
+          hostPath:
+            path: /var/log

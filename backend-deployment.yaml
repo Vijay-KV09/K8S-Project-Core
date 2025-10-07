@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: mega-dev
+  labels:
+    app: backend 
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: backend 
+  template:
+    metadata:
+      labels:
+        app: backend
+        tier: api 
+        track: stable
+      annotations:
+        maintainer: "backend-team@example.com"
+    spec:
+      serviceAccountName: backend-sa
+      containers:
+        - name: backend
+          image: hashicorp/http-echo:0.2.3
+          args:
+            - "-text=Hello from backend"
+            - "-listen=:5678"
+          ports:
+            - containerPort: 5678
+          envFrom:
+            - configMapRef:
+               name: app-config
+            - secretRef:
+               name: postgres-credentials
+          env:
+            - name: DATABASE_HOST
+              value: "postgres-0.postgres-headless.mega-dev.svc.cluster.local"
+            - name: DATABASE_PORT
+              value: "5432" 
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5678
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 5678
+            initialDelaySeconds: 10
+            periodSeconds: 10

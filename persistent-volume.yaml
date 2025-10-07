@@ -1,0 +1,13 @@
+apiVersion: v1 
+kind: PersistentVolume
+metadata:
+  name: pv-postgres
+spec:
+  hostPath:
+    path: /mnt/data/pv-postgres
+  storageClassName: manual
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
